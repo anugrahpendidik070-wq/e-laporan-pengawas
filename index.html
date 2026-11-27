@@ -201,7 +201,12 @@
                 <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-list text-purple-500 mr-2"></i> 3. Kata Pengantar & Daftar Isi</h2>
                 <div class="space-y-6">
                     <div>
-                        <label class="text-lg font-bold mb-2 block">Kata Pengantar</label>
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2 gap-3">
+                            <label class="text-lg font-bold block">Kata Pengantar</label>
+                            <button onclick="generateKataPengantarAI()" id="btn-ai-pengantar" class="px-4 py-2 bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white text-sm font-semibold rounded-lg shadow-md transition-all flex items-center gap-2">
+                                <i class="fas fa-magic"></i> Generate Otomatis (AI)
+                            </button>
+                        </div>
                         <textarea id="kata_pengantar" class="glass-input w-full h-64 p-4 rounded-xl resize-none auto-save" placeholder="Puji syukur ke hadirat Tuhan Yang Maha Esa..."></textarea>
                     </div>
                     <p class="text-sm text-slate-500"><i class="fas fa-info-circle"></i> Daftar isi akan di-generate secara otomatis pada saat eksport laporan berdasarkan struktur bab.</p>
@@ -213,7 +218,12 @@
                 <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-book text-indigo-500 mr-2"></i> 4. Pendahuluan & Dasar Hukum</h2>
                 <div class="space-y-6">
                     <div>
-                        <label class="text-lg font-bold mb-2 block">A. Latar Belakang</label>
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2 gap-3">
+                            <label class="text-lg font-bold block">A. Latar Belakang</label>
+                            <button onclick="generateLatarBelakangAI()" id="btn-ai-latar" class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600 text-white text-sm font-semibold rounded-lg shadow-md transition-all flex items-center gap-2">
+                                <i class="fas fa-magic"></i> Generate Otomatis (AI)
+                            </button>
+                        </div>
                         <textarea id="latar_belakang" class="glass-input w-full h-40 p-4 rounded-xl resize-none auto-save" placeholder="Uraikan kondisi mutu pendidikan, hasil Rapor Pendidikan, dan alasan pengawasan..."></textarea>
                     </div>
                     
@@ -891,6 +901,138 @@
             a.download = `Laporan_Pengawas_${document.getElementById('id_nama').value.replace(/\s+/g,'_')}.doc`;
             a.click();
             URL.revokeObjectURL(url);
+        }
+
+        // 7. Integrasi AI (Gemini) untuk Kata Pengantar
+        async function generateKataPengantarAI() {
+            const btn = document.getElementById('btn-ai-pengantar');
+            const textarea = document.getElementById('kata_pengantar');
+            const originalBtnText = btn.innerHTML;
+            
+            // Ubah tombol menjadi status loading
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sedang Menyusun...';
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+
+            try {
+                const apiKey = ""; // API Key otomatis ditangani oleh environment
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                
+                const systemPrompt = "Anda adalah ahli tata bahasa dan administrator pendidikan di Indonesia. Buatkan dokumen profesional yang formal dan terstruktur dengan baik.";
+                
+                const userQuery = `Buatkan draft "Kata Pengantar" untuk dokumen Laporan Kepengawasan Sekolah. 
+                Syarat mutlak:
+                1. Terdiri dari tepat 4 paragraf.
+                2. Paragraf 1: Ungkapan rasa puji syukur kepada Tuhan Yang Maha Esa karena laporan ini telah selesai.
+                3. Paragraf 2: Penjelasan singkat mengenai tujuan laporan (sebagai dokumentasi pelaksanaan tugas, evaluasi, dan instrumen peningkatan mutu sekolah binaan).
+                4. Paragraf 3: Ucapan terima kasih kepada pihak-pihak terkait (seperti Kepala Dinas Pendidikan, Kepala Sekolah binaan, Guru, dan komite/masyarakat).
+                5. Paragraf 4: Harapan agar laporan ini bermanfaat, serta permohonan maaf dan keterbukaan terhadap kritik/saran membangun untuk penyempurnaan.
+                6. Gaya bahasa: Formal, baku, profesional, dan menginspirasi.
+                7. CATATAN: Jangan sertakan blok tanggal, tempat, atau nama penandatangan di bagian akhir, cukup hasilkan 4 paragraf isinya saja.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+                
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    let generatedText = candidate.content.parts[0].text;
+                    // Hapus karakter markdown/kutipan tak perlu yang mungkin muncul di awal/akhir
+                    generatedText = generatedText.replace(/^["']|["']$/g, '').trim();
+                    
+                    textarea.value = generatedText;
+                    
+                    // Picu event 'input' agar masuk ke dalam sistem Auto-Save (LocalStorage)
+                    textarea.dispatchEvent(new Event('input'));
+                } else {
+                    alert('Gagal menghasilkan teks dari AI. Mohon coba lagi.');
+                }
+            } catch (error) {
+                console.error('Error dari AI:', error);
+                alert('Terjadi kesalahan jaringan atau API saat menghubungi AI.');
+            } finally {
+                // Kembalikan status tombol
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
+        }
+
+        // 8. Integrasi AI (Gemini) untuk Latar Belakang
+        async function generateLatarBelakangAI() {
+            const btn = document.getElementById('btn-ai-latar');
+            const textarea = document.getElementById('latar_belakang');
+            const originalBtnText = btn.innerHTML;
+            
+            // Ubah tombol menjadi status loading
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sedang Menyusun...';
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+
+            try {
+                const apiKey = ""; // API Key otomatis ditangani oleh environment
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                
+                const systemPrompt = "Anda adalah ahli pendidikan dan pengawas sekolah di Indonesia. Buatkan dokumen kepengawasan profesional yang analitis, berdasar pada regulasi terbaru, dan terstruktur.";
+                
+                const userQuery = `Gunakan fitur pencarian web (Search) untuk mencari referensi kebijakan terbaru mengenai pendidikan di Indonesia (seperti Permendikdasmen No 28 Tahun 2026 atau PermenPANRB 7 Tahun 2026), lalu buatkan "Latar Belakang" untuk dokumen Laporan Kepengawasan Sekolah.
+                Syarat mutlak:
+                1. Terdiri dari tepat 4 paragraf.
+                2. Paragraf 1: Penjelasan umum tentang pentingnya pendidikan bermutu dan peran pengawas sekolah dalam penjaminan mutu pendidikan sesuai regulasi nasional terbaru.
+                3. Paragraf 2: Fokus pada kondisi riil dan tantangan satuan pendidikan saat ini (misalnya implementasi kurikulum, capaian Rapor Pendidikan, iklim sekolah, atau peningkatan kompetensi guru).
+                4. Paragraf 3: Alasan urgensi mengapa kegiatan pengawasan, pembinaan, dan pendampingan ini dilakukan pada sekolah binaan secara terencana dan berkelanjutan.
+                5. Paragraf 4: Tujuan akhir dari pelaporan ini, yaitu sebagai bahan evaluasi, tindak lanjut, dan rekomendasi untuk pengambilan kebijakan tingkat satuan pendidikan dan dinas pendidikan.
+                6. Gaya bahasa: Formal, baku, profesional, dan akademis.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    tools: [{ "google_search": {} }] // Mengaktifkan pencarian sumber referensi (grounding)
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+                
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    let generatedText = candidate.content.parts[0].text;
+                    // Hapus karakter markdown/kutipan tak perlu
+                    generatedText = generatedText.replace(/^["']|["']$/g, '').replace(/\*\*/g, '').trim();
+                    
+                    textarea.value = generatedText;
+                    
+                    // Menyesuaikan tinggi textarea agar teks terlihat seluruhnya
+                    textarea.style.height = 'auto';
+                    textarea.style.height = (textarea.scrollHeight) + 'px';
+                    
+                    // Picu event 'input' agar masuk ke dalam sistem Auto-Save (LocalStorage)
+                    textarea.dispatchEvent(new Event('input'));
+                } else {
+                    alert('Gagal menghasilkan teks dari AI. Mohon coba lagi.');
+                }
+            } catch (error) {
+                console.error('Error dari AI:', error);
+                alert('Terjadi kesalahan jaringan atau API saat menghubungi AI.');
+            } finally {
+                // Kembalikan status tombol
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
         }
     </script>
 </body>
