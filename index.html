@@ -265,6 +265,35 @@
                         <i class="fas fa-plus mr-1"></i> Tambah Sekolah Binaan
                     </button>
                 </div>
+
+                <!-- REKAP DATA SEKOLAH -->
+                <div class="mt-10 border-t border-slate-300/50 pt-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold"><i class="fas fa-clipboard-list text-teal-600 mr-2"></i> Rekap Data Sekolah</h2>
+                        <span class="text-sm font-medium bg-teal-100 text-teal-800 px-3 py-1 rounded-full shadow-sm">
+                            <i class="fas fa-sync text-xs mr-1"></i> Tersinkronisasi Otomatis
+                        </span>
+                    </div>
+                    <div class="overflow-x-auto bg-white/40 p-4 rounded-2xl border border-white shadow-sm">
+                        <table class="w-full text-left" id="tabel-rekap">
+                            <thead>
+                                <tr class="bg-teal-100/60 text-sm text-teal-900">
+                                    <th class="p-3 rounded-tl-xl whitespace-nowrap w-10 text-center">No</th>
+                                    <th class="p-3 whitespace-nowrap">Nama Sekolah</th>
+                                    <th class="p-3">Kunj. Terencana</th>
+                                    <th class="p-3">Kunj. Terlaksana</th>
+                                    <th class="p-3">Pembinaan</th>
+                                    <th class="p-3">Temuan Prioritas</th>
+                                    <th class="p-3">Tindak Lanjut</th>
+                                    <th class="p-3 rounded-tr-xl">Catatan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-rekap">
+                                <!-- Dynamic Rows Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </section>
 
             <!-- TAB 6: PERENCANAAN -->
@@ -504,11 +533,15 @@
 
         // 2. Dynamic Tables Logic
         // Table Sekolah Binaan
-        function tambahSekolah(data = { nama: '', npsn: '', akre: '', stat: 'Negeri', alam: '', keps: '' }) {
-            const tbody = document.getElementById('tbody-sekolah');
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-nama auto-save-tbl" value="${data.nama}" placeholder="Nama Sekolah"></td>
+        function tambahSekolah(data = { nama: '', npsn: '', akre: '', stat: 'Negeri', alam: '', keps: '' }, rekapData = {}) {
+            const tbodySekolah = document.getElementById('tbody-sekolah');
+            const trSekolah = document.createElement('tr');
+            // Menghasilkan ID unik untuk menghubungkan baris utama dan baris rekap
+            const rowId = 'row-' + Math.random().toString(36).substr(2, 9);
+            trSekolah.dataset.rowId = rowId;
+            
+            trSekolah.innerHTML = `
+                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-nama auto-save-tbl input-nama-sekolah" oninput="updateDropdownSekolah(); updateRekapName('${rowId}', this.value)" value="${data.nama}" placeholder="Nama Sekolah"></td>
                 <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-npsn auto-save-tbl" value="${data.npsn}" placeholder="NPSN"></td>
                 <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-akre auto-save-tbl" value="${data.akre}" placeholder="A/B/C"></td>
                 <td class="p-2 border-b border-teal-200/50">
@@ -519,20 +552,86 @@
                 </td>
                 <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-alam auto-save-tbl" value="${data.alam}" placeholder="Alamat"></td>
                 <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-keps auto-save-tbl" value="${data.keps}" placeholder="Nama Kepsek"></td>
-                <td class="p-2 border-b border-teal-200/50 text-center"><button onclick="hapusBaris(this)" class="text-red-500 hover:text-red-700 bg-red-50 p-2 rounded-lg"><i class="fas fa-trash"></i></button></td>
+                <td class="p-2 border-b border-teal-200/50 text-center"><button onclick="hapusBarisSekolah(this, '${rowId}')" class="text-red-500 hover:text-red-700 bg-red-50 p-2 rounded-lg"><i class="fas fa-trash"></i></button></td>
             `;
-            tbody.appendChild(tr);
-            attachTableListeners(tr);
+            tbodySekolah.appendChild(trSekolah);
+            attachTableListeners(trSekolah);
+
+            // Menghasilkan baris untuk Tabel Rekap yang terhubung
+            const tbodyRekap = document.getElementById('tbody-rekap');
+            const trRekap = document.createElement('tr');
+            trRekap.dataset.rowId = rowId;
+            trRekap.innerHTML = `
+                <td class="p-2 border-b border-teal-200/50 text-center text-sm font-semibold text-slate-500 tb-rekap-no"></td>
+                <td class="p-2 border-b border-teal-200/50 text-sm font-semibold text-slate-700 tb-rekap-nama whitespace-nowrap">${data.nama || '-'}</td>
+                <td class="p-2 border-b border-teal-200/50"><input type="number" class="glass-input w-full p-2 text-sm tb-rencana auto-save-tbl" value="${rekapData.rencana || ''}" placeholder="0"></td>
+                <td class="p-2 border-b border-teal-200/50"><input type="number" class="glass-input w-full p-2 text-sm tb-laksana auto-save-tbl" value="${rekapData.laksana || ''}" placeholder="0"></td>
+                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-bina auto-save-tbl" value="${rekapData.bina || ''}" placeholder="Bentuk"></td>
+                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-temuan auto-save-tbl" value="${rekapData.temuan || ''}" placeholder="Temuan"></td>
+                <td class="p-2 border-b border-teal-200/50">
+                    <select class="glass-input w-full p-2 text-sm tb-tindak auto-save-tbl">
+                        <option value="" ${!rekapData.tindak ? 'selected' : ''}>- Pilih -</option>
+                        <option value="Selesai" ${rekapData.tindak === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                        <option value="Proses" ${rekapData.tindak === 'Proses' ? 'selected' : ''}>Proses</option>
+                        <option value="Belum" ${rekapData.tindak === 'Belum' ? 'selected' : ''}>Belum</option>
+                    </select>
+                </td>
+                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-catatan auto-save-tbl" value="${rekapData.catatan || ''}" placeholder="Catatan"></td>
+            `;
+            tbodyRekap.appendChild(trRekap);
+            attachTableListeners(trRekap);
+            
             saveToLocalStorage();
+            updateDropdownSekolah();
+            updateRekapNumbers();
+        }
+
+        // Sinkronisasi Nama Sekolah ke Tabel Rekap secara real-time
+        function updateRekapName(rowId, name) {
+            const trRekap = document.querySelector(`#tbody-rekap tr[data-row-id="${rowId}"]`);
+            if (trRekap) trRekap.querySelector('.tb-rekap-nama').textContent = name || '-';
+        }
+
+        // Memperbarui penomoran otomatis di Tabel Rekap
+        function updateRekapNumbers() {
+            document.querySelectorAll('#tbody-rekap tr').forEach((tr, index) => {
+                tr.querySelector('.tb-rekap-no').textContent = index + 1;
+            });
+        }
+
+        // Menghapus baris dari Tabel Utama dan Tabel Rekap sekaligus
+        function hapusBarisSekolah(btn, rowId) {
+            btn.closest('tr').remove();
+            const trRekap = document.querySelector(`#tbody-rekap tr[data-row-id="${rowId}"]`);
+            if (trRekap) trRekap.remove();
+            
+            saveToLocalStorage();
+            updateDropdownSekolah();
+            updateRekapNumbers();
         }
 
         // Table Program
         function tambahProgram(data = { prog: '', sas: '', ind: '' }) {
             const tbody = document.getElementById('tbody-program');
             const tr = document.createElement('tr');
+            
+            // Ambil daftar sekolah yang sudah diinput di Tab 5
+            const sekolahInputs = document.querySelectorAll('.input-nama-sekolah');
+            const sekolahList = Array.from(sekolahInputs).map(input => input.value.trim()).filter(val => val !== '');
+            
+            // Buat HTML opsi dropdown
+            let optionsHTML = '<option value="">-- Pilih Sekolah Binaan --</option>';
+            sekolahList.forEach(sekolah => {
+                optionsHTML += `<option value="${sekolah}" ${data.sas === sekolah ? 'selected' : ''}>${sekolah}</option>`;
+            });
+
             tr.innerHTML = `
                 <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-prog auto-save-tbl" value="${data.prog}" placeholder="Program Kegiatan"></td>
-                <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-sas auto-save-tbl" value="${data.sas}" placeholder="Sekolah Sasaran"></td>
+                <td class="p-2 border-b border-white/50">
+                    <select class="glass-input w-full p-2 text-sm tb-sas auto-save-tbl select-sekolah-sasaran">
+                        ${optionsHTML}
+                    </select>
+                </td>
                 <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-ind auto-save-tbl" value="${data.ind}" placeholder="Indikator Keberhasilan"></td>
                 <td class="p-2 border-b border-white/50 text-center"><button onclick="hapusBaris(this)" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button></td>
             `;
@@ -544,11 +643,35 @@
         function hapusBaris(btn) {
             btn.closest('tr').remove();
             saveToLocalStorage();
+            updateDropdownSekolah(); // Perbarui dropdown jika baris sekolah dihapus
+        }
+
+        function updateDropdownSekolah() {
+            const sekolahInputs = document.querySelectorAll('.input-nama-sekolah');
+            const sekolahList = Array.from(sekolahInputs).map(input => input.value.trim()).filter(val => val !== '');
+            
+            const dropdowns = document.querySelectorAll('.select-sekolah-sasaran');
+            dropdowns.forEach(dropdown => {
+                const currentValue = dropdown.value; // Simpan value pilihan user saat ini
+                
+                dropdown.innerHTML = '<option value="">-- Pilih Sekolah Binaan --</option>';
+                sekolahList.forEach(sekolah => {
+                    const option = document.createElement('option');
+                    option.value = sekolah;
+                    option.textContent = sekolah;
+                    dropdown.appendChild(option);
+                });
+                
+                // Kembalikan pilihan user jika sekolah tersebut masih ada di daftar
+                if (sekolahList.includes(currentValue) || currentValue === "") {
+                    dropdown.value = currentValue;
+                }
+            });
         }
 
         // 3. LocalStorage / Auto-Save Logic
         function saveToLocalStorage() {
-            const data = { inputs: {}, tabelProgram: [], tabelSekolah: [] };
+            const data = { inputs: {}, tabelProgram: [], tabelSekolah: [], tabelRekap: [] };
             
             // Simpan Inputs, Textareas, Selects
             document.querySelectorAll('.auto-save').forEach(el => {
@@ -564,6 +687,18 @@
                     stat: tr.querySelector('.tb-stat')?.value || 'Negeri',
                     alam: tr.querySelector('.tb-alam')?.value || '',
                     keps: tr.querySelector('.tb-keps')?.value || ''
+                });
+            });
+
+            // Simpan Tabel Rekap
+            document.querySelectorAll('#tbody-rekap tr').forEach(tr => {
+                data.tabelRekap.push({
+                    rencana: tr.querySelector('.tb-rencana')?.value || '',
+                    laksana: tr.querySelector('.tb-laksana')?.value || '',
+                    bina: tr.querySelector('.tb-bina')?.value || '',
+                    temuan: tr.querySelector('.tb-temuan')?.value || '',
+                    tindak: tr.querySelector('.tb-tindak')?.value || '',
+                    catatan: tr.querySelector('.tb-catatan')?.value || ''
                 });
             });
 
@@ -595,10 +730,14 @@
                     });
                 }
 
-                // Load Tabel Sekolah
+                // Load Tabel Sekolah & Rekap
                 document.getElementById('tbody-sekolah').innerHTML = '';
+                document.getElementById('tbody-rekap').innerHTML = '';
                 if (data.tabelSekolah && data.tabelSekolah.length > 0) {
-                    data.tabelSekolah.forEach(row => tambahSekolah(row));
+                    data.tabelSekolah.forEach((row, i) => {
+                        const rekapRow = (data.tabelRekap && data.tabelRekap[i]) ? data.tabelRekap[i] : {};
+                        tambahSekolah(row, rekapRow);
+                    });
                 } else {
                     tambahSekolah(); // Baris default
                 }
