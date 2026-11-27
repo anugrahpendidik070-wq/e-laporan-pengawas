@@ -683,8 +683,14 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Backup_ELAPOR_${new Date().toISOString().split('T')[0]}.json`;
+            
+            // Tambahkan nama pengawas pada nama file backup agar lebih mudah diarsipkan
+            const namaInput = document.getElementById('id_nama');
+            const namaPengawas = (namaInput && namaInput.value) ? namaInput.value.replace(/\s+/g, '_') : 'Pengawas';
+            a.download = `Backup_ELAPOR_${namaPengawas}_${new Date().toISOString().split('T')[0]}.json`;
+            
             a.click();
+            URL.revokeObjectURL(url);
         }
 
         function importDataJSON(event) {
