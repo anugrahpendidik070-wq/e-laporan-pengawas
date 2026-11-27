@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SI-PENGAWAS 2026</title>
+    <title>E-LAPOR PENGAWAS 2026</title>
     <!-- TailwindCSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
@@ -64,69 +64,68 @@
 
     <!-- SIDEBAR KIRI -->
     <aside class="w-72 h-full glass rounded-r-3xl flex flex-col flex-shrink-0 z-10 p-4">
-        <div class="flex items-center gap-3 mb-8 px-2 mt-4">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-pink-500 flex items-center justify-center text-white text-xl shadow-lg">
+        <div class="flex items-center gap-3 mb-6 px-2 mt-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-pink-500 flex items-center justify-center text-white text-xl shadow-lg shrink-0">
                 <i class="fas fa-layer-group"></i>
             </div>
             <div>
-                <h1 class="text-xl font-bold tracking-tight text-slate-800">SI-PENGAWAS</h1>
-                <p class="text-xs font-medium text-slate-600">Laporan & Administrasi</p>
+                <h1 class="text-lg font-bold tracking-tight text-slate-800 leading-tight">E-LAPOR PENGAWAS</h1>
+                <p class="text-xs font-medium text-slate-600">Sistem Laporan Otomatis</p>
             </div>
         </div>
 
-        <nav class="flex-1 flex flex-col gap-2 overflow-y-auto pr-2">
-            <button onclick="switchTab('tab-identitas')" class="tab-btn active w-full text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
-                <i class="fas fa-id-badge w-5 text-center text-blue-500"></i> Identitas & Sampul
+        <nav class="flex-1 flex flex-col gap-1.5 overflow-y-auto pr-2 pb-4">
+            <button onclick="switchTab('tab-1')" class="tab-btn active w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-id-badge w-5 text-center text-blue-500"></i> 1. Identitas & Cover
             </button>
-            <button onclick="switchTab('tab-pengesahan')" class="tab-btn w-full text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
-                <i class="fas fa-pen-nib w-5 text-center text-pink-500"></i> Lembar Pengesahan
+            <button onclick="switchTab('tab-2')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-pen-nib w-5 text-center text-pink-500"></i> 2. Lembar Pengesahan
             </button>
-            <button onclick="switchTab('tab-pendahuluan')" class="tab-btn w-full text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
-                <i class="fas fa-book w-5 text-center text-purple-500"></i> Pendahuluan
+            <button onclick="switchTab('tab-3')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-list w-5 text-center text-purple-500"></i> 3. Pengantar & Daftar Isi
             </button>
-            <button onclick="switchTab('tab-perencanaan')" class="tab-btn w-full text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
-                <i class="fas fa-calendar-alt w-5 text-center text-teal-500"></i> Perencanaan & Pelaksanaan
+            <button onclick="switchTab('tab-4')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-book w-5 text-center text-indigo-500"></i> 4. Pendahuluan
             </button>
-            <button onclick="switchTab('tab-hasil')" class="tab-btn w-full text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
-                <i class="fas fa-chart-pie w-5 text-center text-orange-500"></i> Hasil & Analisis
+            <button onclick="switchTab('tab-5')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3 font-semibold text-slate-800 bg-white/30">
+                <i class="fas fa-school w-5 text-center text-teal-600"></i> 5. Data Sekolah Binaan
             </button>
-            <button onclick="switchTab('tab-kesimpulan')" class="tab-btn w-full text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
-                <i class="fas fa-flag-checkered w-5 text-center text-red-500"></i> Kesimpulan & Rekomendasi
+            <button onclick="switchTab('tab-6')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-calendar-alt w-5 text-center text-cyan-500"></i> 6. Perencanaan
             </button>
-            <button onclick="switchTab('tab-cetak')" class="tab-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-green-700 bg-green-50/50 hover:bg-green-100/50 border border-green-200/50 mt-4 transition flex items-center gap-3">
-                <i class="fas fa-print w-5 text-center text-green-600"></i> Cetak Laporan
+            <button onclick="switchTab('tab-7')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-tasks w-5 text-center text-sky-500"></i> 7. Pelaksanaan Kegiatan
+            </button>
+            <button onclick="switchTab('tab-8')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-chart-pie w-5 text-center text-orange-500"></i> 8. Hasil Supervisi
+            </button>
+            <button onclick="switchTab('tab-9')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-users w-5 text-center text-amber-500"></i> 9. Pembinaan
+            </button>
+            <button onclick="switchTab('tab-10')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-clipboard-check w-5 text-center text-lime-600"></i> 10. Evaluasi & Tindak Lanjut
+            </button>
+            <button onclick="switchTab('tab-11')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-chart-line w-5 text-center text-emerald-500"></i> 11. Analisis Hasil
+            </button>
+            <button onclick="switchTab('tab-12')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-white/50 transition flex items-center gap-3">
+                <i class="fas fa-flag-checkered w-5 text-center text-red-500"></i> 12. Rekomendasi & Penutup
+            </button>
+            <button onclick="switchTab('tab-13')" class="tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-green-700 bg-green-50/50 hover:bg-green-100/50 border border-green-200/50 mt-2 transition flex items-center gap-3">
+                <i class="fas fa-file-export w-5 text-center text-green-600"></i> 13. Lampiran & Ekspor
             </button>
         </nav>
     </aside>
 
     <!-- AREA KONTEN UTAMA -->
-    <main class="flex-1 flex flex-col h-full overflow-hidden p-4 md:p-6 gap-4">
+    <main class="flex-1 flex flex-col h-full overflow-hidden p-4 md:p-6">
         
-        <!-- HEADER KONTEN (Global Data Controls) -->
-        <header class="glass rounded-2xl p-4 flex flex-col md:flex-row justify-between items-center gap-4 shrink-0">
-            <div class="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                <i class="fas fa-cloud-arrow-up text-blue-500"></i> Auto-Save Aktif
-            </div>
-            <div class="flex flex-wrap items-center gap-3">
-                <button onclick="exportDataJSON()" class="px-4 py-2 bg-blue-500/90 hover:bg-blue-600 text-white rounded-lg shadow backdrop-blur transition-all text-sm font-medium flex items-center gap-2">
-                    <i class="fas fa-download"></i> Backup JSON
-                </button>
-                <label for="import-json" class="px-4 py-2 bg-pink-500/90 hover:bg-pink-600 text-white rounded-lg shadow backdrop-blur transition-all text-sm font-medium flex items-center gap-2 cursor-pointer mb-0">
-                    <i class="fas fa-upload"></i> Restore JSON
-                </label>
-                <input type="file" id="import-json" accept=".json" class="hidden" onchange="importDataJSON(event)">
-                <button onclick="resetData()" class="px-4 py-2 bg-red-400/90 hover:bg-red-500 text-white rounded-lg shadow backdrop-blur transition-all text-sm font-medium flex items-center gap-2">
-                    <i class="fas fa-trash-can"></i> Kosongkan
-                </button>
-            </div>
-        </header>
-
         <!-- KONTEN TAB -->
-        <div class="glass flex-1 rounded-2xl overflow-y-auto p-6 relative">
+        <div class="glass flex-1 rounded-2xl overflow-y-auto p-6 relative h-full shadow-sm">
             
             <!-- TAB 1: IDENTITAS -->
-            <section id="tab-identitas" class="tab-content block animate-fade-in max-w-4xl mx-auto">
-                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-id-badge text-blue-500 mr-2"></i> Identitas & Sampul</h2>
+            <section id="tab-1" class="tab-content block animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-id-badge text-blue-500 mr-2"></i> 1. Identitas & Cover Laporan</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="flex flex-col">
                         <label class="text-sm font-semibold mb-1">Nama Pengawas</label>
@@ -168,38 +167,50 @@
             </section>
 
             <!-- TAB 2: PENGESAHAN -->
-            <section id="tab-pengesahan" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
-                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-pen-nib text-pink-500 mr-2"></i> Lembar Pengesahan (Preview)</h2>
+            <section id="tab-2" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-pen-nib text-pink-500 mr-2"></i> 2. Lembar Pengesahan</h2>
                 
                 <div class="bg-white/60 p-8 rounded-2xl shadow-sm border border-white">
                     <div class="bg-blue-50/50 p-5 rounded-xl mb-10">
-                        <p class="text-justify leading-relaxed">
+                        <p class="text-justify leading-relaxed text-slate-800">
                             Laporan Kepengawasan Sekolah periode <span id="sync_periode" class="font-bold text-blue-700">[Periode Laporan]</span> ini disusun sebagai dokumentasi pelaksanaan tugas, hasil pengawasan mutu pendidikan, analisis, serta rekomendasi tindak lanjut pada <span id="sync_jumlah" class="font-bold">...</span> sekolah binaan.
                         </p>
                     </div>
 
                     <div class="flex flex-col md:flex-row justify-between items-start text-center">
                         <div class="w-full md:w-5/12 mb-10 md:mb-0">
-                            <p class="mb-24">Disusun oleh,<br><span class="font-bold">Pengawas Sekolah</span></p>
-                            <div id="sync_nama" class="font-bold text-lg border-b border-slate-800 inline-block px-2 mb-1">Ahmad Husairi</div>
-                            <p>NIP. <span id="sync_nip">........................</span></p>
-                            <div class="mt-4"><input type="date" id="tgl_pengawas" class="bg-transparent border-b border-slate-400 text-sm outline-none auto-save"></div>
+                            <p class="mb-24 text-slate-800">Disusun oleh,<br><span class="font-bold">Pengawas Sekolah</span></p>
+                            <div id="sync_nama" class="font-bold text-lg border-b border-slate-800 inline-block px-2 mb-1 text-slate-900">Ahmad Husairi</div>
+                            <p class="text-slate-800">NIP. <span id="sync_nip">........................</span></p>
+                            <div class="mt-4"><input type="date" id="tgl_pengawas" class="bg-transparent border-b border-slate-400 text-sm outline-none auto-save text-slate-700"></div>
                         </div>
                         <div class="w-full md:w-5/12">
-                            <p class="mb-24">Mengetahui/Mengesahkan,<br>
-                                <input type="text" id="atasan_jabatan" value="Kepala Dinas Pendidikan" class="bg-transparent font-bold text-center w-full focus:outline-none auto-save">
+                            <p class="mb-24 text-slate-800">Mengetahui/Mengesahkan,<br>
+                                <input type="text" id="atasan_jabatan" value="Kepala Dinas Pendidikan" class="bg-transparent font-bold text-center w-full focus:outline-none auto-save text-slate-900">
                             </p>
-                            <input type="text" id="atasan_nama" placeholder="Nama Atasan Langsung" class="font-bold text-lg border-b border-slate-800 text-center bg-transparent w-full mb-1 focus:outline-none auto-save">
-                            <p class="flex justify-center items-center">NIP. <input type="text" id="atasan_nip" placeholder="........................" class="bg-transparent text-center focus:outline-none border-b border-transparent focus:border-slate-400 ml-1 auto-save"></p>
-                            <div class="mt-4"><input type="date" id="tgl_atasan" class="bg-transparent border-b border-slate-400 text-sm outline-none auto-save"></div>
+                            <input type="text" id="atasan_nama" placeholder="Nama Atasan Langsung" class="font-bold text-lg border-b border-slate-800 text-center bg-transparent w-full mb-1 focus:outline-none auto-save text-slate-900">
+                            <p class="flex justify-center items-center text-slate-800">NIP. <input type="text" id="atasan_nip" placeholder="........................" class="bg-transparent text-center focus:outline-none border-b border-transparent focus:border-slate-400 ml-1 auto-save text-slate-900"></p>
+                            <div class="mt-4"><input type="date" id="tgl_atasan" class="bg-transparent border-b border-slate-400 text-sm outline-none auto-save text-slate-700"></div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- TAB 3: PENDAHULUAN -->
-            <section id="tab-pendahuluan" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
-                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-book text-purple-500 mr-2"></i> Pendahuluan & Dasar Hukum</h2>
+            <!-- TAB 3: KATA PENGANTAR -->
+            <section id="tab-3" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-list text-purple-500 mr-2"></i> 3. Kata Pengantar & Daftar Isi</h2>
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-lg font-bold mb-2 block">Kata Pengantar</label>
+                        <textarea id="kata_pengantar" class="glass-input w-full h-64 p-4 rounded-xl resize-none auto-save" placeholder="Puji syukur ke hadirat Tuhan Yang Maha Esa..."></textarea>
+                    </div>
+                    <p class="text-sm text-slate-500"><i class="fas fa-info-circle"></i> Daftar isi akan di-generate secara otomatis pada saat eksport laporan berdasarkan struktur bab.</p>
+                </div>
+            </section>
+
+            <!-- TAB 4: PENDAHULUAN -->
+            <section id="tab-4" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-book text-indigo-500 mr-2"></i> 4. Pendahuluan & Dasar Hukum</h2>
                 <div class="space-y-6">
                     <div>
                         <label class="text-lg font-bold mb-2 block">A. Latar Belakang</label>
@@ -226,60 +237,132 @@
                 </div>
             </section>
 
-            <!-- TAB 4: PERENCANAAN -->
-            <section id="tab-perencanaan" class="tab-content hidden animate-fade-in max-w-5xl mx-auto">
-                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-calendar-alt text-teal-500 mr-2"></i> Perencanaan & Pelaksanaan</h2>
-                <div class="overflow-x-auto bg-white/40 p-4 rounded-2xl border border-white">
-                    <table class="w-full text-left" id="tabel-program">
+            <!-- TAB 5: DATA SEKOLAH BINAAN (NEW REQUIREMENT) -->
+            <section id="tab-5" class="tab-content hidden animate-fade-in max-w-6xl mx-auto">
+                <div class="flex justify-between items-center border-b border-slate-300/50 pb-3 mb-6">
+                    <h2 class="text-2xl font-bold"><i class="fas fa-school text-teal-600 mr-2"></i> 5. Data Sekolah Binaan</h2>
+                    <span class="text-sm font-medium bg-teal-100 text-teal-800 px-3 py-1 rounded-full"><i class="fas fa-info-circle"></i> Tabel Dinamis</span>
+                </div>
+                
+                <div class="overflow-x-auto bg-white/40 p-4 rounded-2xl border border-white shadow-sm">
+                    <table class="w-full text-left" id="tabel-sekolah">
                         <thead>
-                            <tr class="bg-blue-100/60">
-                                <th class="p-3 rounded-tl-xl">Program/Kegiatan</th>
-                                <th class="p-3">Sekolah Sasaran</th>
-                                <th class="p-3">Capaian/Hasil</th>
-                                <th class="p-3">Kendala</th>
+                            <tr class="bg-teal-100/60 text-sm text-teal-900">
+                                <th class="p-3 rounded-tl-xl whitespace-nowrap">Nama Sekolah</th>
+                                <th class="p-3">NPSN</th>
+                                <th class="p-3">Akreditasi</th>
+                                <th class="p-3">Status Sekolah</th>
+                                <th class="p-3 min-w-[200px]">Alamat Sekolah</th>
+                                <th class="p-3 min-w-[150px]">Nama Kepala Sekolah</th>
                                 <th class="p-3 rounded-tr-xl text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="tbody-program">
-                            <!-- Dynamic Rows -->
+                        <tbody id="tbody-sekolah">
+                            <!-- Dynamic Rows Injected by JS -->
                         </tbody>
                     </table>
-                    <button onclick="tambahBaris()" class="mt-4 px-4 py-2 bg-white/70 hover:bg-white rounded-lg shadow-sm border border-white font-semibold text-sm transition">
-                        <i class="fas fa-plus text-blue-500 mr-1"></i> Tambah Kegiatan
+                    <button onclick="tambahSekolah()" class="mt-4 px-4 py-2 bg-teal-500 hover:bg-teal-600 text-white rounded-lg shadow-sm font-semibold text-sm transition">
+                        <i class="fas fa-plus mr-1"></i> Tambah Sekolah Binaan
                     </button>
                 </div>
             </section>
 
-            <!-- TAB 5: HASIL & ANALISIS -->
-            <section id="tab-hasil" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
-                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-chart-pie text-orange-500 mr-2"></i> Hasil Supervisi & Pembinaan</h2>
-                <div class="space-y-6">
-                    <div>
-                        <label class="text-sm font-bold mb-1 block">Hasil Supervisi Akademik & Manajerial</label>
-                        <textarea id="hasil_supervisi" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save"></textarea>
-                    </div>
-                    <div>
-                        <label class="text-sm font-bold mb-1 block">Hasil Pembinaan Kepala Sekolah & Guru</label>
-                        <textarea id="hasil_pembinaan" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save"></textarea>
-                    </div>
-                    <div>
-                        <label class="text-sm font-bold mb-1 block">Analisis Akar Masalah & Evaluasi</label>
-                        <textarea id="analisis_masalah" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save"></textarea>
+            <!-- TAB 6: PERENCANAAN -->
+            <section id="tab-6" class="tab-content hidden animate-fade-in max-w-5xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-calendar-alt text-cyan-500 mr-2"></i> 6. Perencanaan Kepengawasan</h2>
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-600 font-medium">Susun program dan target capaian pengawasan untuk periode ini.</p>
+                    <div class="overflow-x-auto bg-white/40 p-4 rounded-2xl border border-white">
+                        <table class="w-full text-left" id="tabel-program">
+                            <thead>
+                                <tr class="bg-blue-100/60">
+                                    <th class="p-3 rounded-tl-xl">Program/Kegiatan</th>
+                                    <th class="p-3">Sekolah Sasaran</th>
+                                    <th class="p-3">Indikator Keberhasilan</th>
+                                    <th class="p-3 rounded-tr-xl text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-program">
+                                <!-- Dynamic Rows -->
+                            </tbody>
+                        </table>
+                        <button onclick="tambahProgram()" class="mt-4 px-4 py-2 bg-white/70 hover:bg-white rounded-lg shadow-sm border border-white font-semibold text-sm transition">
+                            <i class="fas fa-plus text-blue-500 mr-1"></i> Tambah Program
+                        </button>
                     </div>
                 </div>
             </section>
 
-            <!-- TAB 6: KESIMPULAN -->
-            <section id="tab-kesimpulan" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
-                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-flag-checkered text-red-500 mr-2"></i> Kesimpulan & Rekomendasi</h2>
+            <!-- TAB 7: PELAKSANAAN KEGIATAN -->
+            <section id="tab-7" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-tasks text-sky-500 mr-2"></i> 7. Pelaksanaan Kegiatan</h2>
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-sm font-bold mb-1 block">Uraian Pelaksanaan Kegiatan Kepengawasan</label>
+                        <textarea id="pelaksanaan_kegiatan" class="glass-input w-full h-64 p-4 rounded-xl resize-none auto-save" placeholder="Jelaskan proses pelaksanaan, metode yang digunakan, serta pihak-pihak yang terlibat..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 8: HASIL SUPERVISI -->
+            <section id="tab-8" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-chart-pie text-orange-500 mr-2"></i> 8. Hasil Supervisi Akademik & Manajerial</h2>
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-sm font-bold mb-1 block">Temuan Supervisi Akademik (Pembelajaran)</label>
+                        <textarea id="hasil_akademik" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save" placeholder="Perencanaan pembelajaran, pelaksanaan, asesmen, lingkungan belajar..."></textarea>
+                    </div>
+                    <div>
+                        <label class="text-sm font-bold mb-1 block">Temuan Supervisi Manajerial (Tata Kelola)</label>
+                        <textarea id="hasil_manajerial" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save" placeholder="Perencanaan sekolah, kepemimpinan, sarpras, kurikulum..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 9: PEMBINAAN -->
+            <section id="tab-9" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-users text-amber-500 mr-2"></i> 9. Pembinaan Kepala Sekolah & Guru</h2>
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-sm font-bold mb-1 block">Catatan Pembinaan & Pendampingan</label>
+                        <textarea id="catatan_pembinaan" class="glass-input w-full h-64 p-4 rounded-xl resize-none auto-save" placeholder="Kebutuhan pengembangan kompetensi, bentuk pembinaan yang dilakukan, dan hasil teramati..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 10: EVALUASI -->
+            <section id="tab-10" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-clipboard-check text-lime-600 mr-2"></i> 10. Pemantauan & Evaluasi</h2>
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-sm font-bold mb-1 block">Evaluasi Ketercapaian Program</label>
+                        <textarea id="evaluasi_program" class="glass-input w-full h-40 p-4 rounded-xl resize-none auto-save" placeholder="Target vs Realisasi, persentase capaian, kendala lapangan..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 11: ANALISIS -->
+            <section id="tab-11" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-chart-line text-emerald-500 mr-2"></i> 11. Analisis Hasil Kepengawasan</h2>
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-sm font-bold mb-1 block">Analisis Akar Masalah</label>
+                        <textarea id="analisis_masalah" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save" placeholder="Identifikasi masalah utama dan faktor penyebab (internal/eksternal)..."></textarea>
+                    </div>
+                    <div>
+                        <label class="text-sm font-bold mb-1 block">Dampak terhadap Mutu Layanan</label>
+                        <textarea id="analisis_dampak" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save" placeholder="Hubungan temuan dengan kualitas proses pembelajaran murid..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 12: PENUTUP -->
+            <section id="tab-12" class="tab-content hidden animate-fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold border-b border-slate-300/50 pb-3 mb-6"><i class="fas fa-flag-checkered text-red-500 mr-2"></i> 12. Rekomendasi & Penutup</h2>
                 <div class="space-y-6">
                     <div>
                         <label class="text-sm font-bold mb-1 block">Rekomendasi Peningkatan Mutu</label>
-                        <textarea id="rekomendasi" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save" placeholder="Berikan rekomendasi spesifik untuk Disdik, Kepsek, atau Guru..."></textarea>
-                    </div>
-                    <div>
-                        <label class="text-sm font-bold mb-1 block">Rencana Tindak Lanjut</label>
-                        <textarea id="tindak_lanjut" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save"></textarea>
+                        <textarea id="rekomendasi" class="glass-input w-full h-32 p-4 rounded-xl resize-none auto-save" placeholder="Berikan rekomendasi spesifik untuk Dinas, Kepala Sekolah, dan Guru..."></textarea>
                     </div>
                     <div>
                         <label class="text-sm font-bold mb-1 block">Kesimpulan Akhir</label>
@@ -288,101 +371,126 @@
                 </div>
             </section>
 
-            <!-- TAB 7: CETAK LAPORAN -->
-            <section id="tab-cetak" class="tab-content hidden animate-fade-in max-w-4xl mx-auto h-full flex flex-col">
+            <!-- TAB 13: LAMPIRAN & EKSPOR (Moved controls here) -->
+            <section id="tab-13" class="tab-content hidden animate-fade-in max-w-5xl mx-auto h-full flex flex-col">
                 <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b border-slate-300/50 pb-4">
-                    <h2 class="text-2xl font-bold"><i class="fas fa-print text-green-600 mr-2"></i> Cetak Laporan Formal</h2>
-                    <div class="flex gap-3 mt-4 md:mt-0">
-                        <button onclick="exportWord()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow font-semibold transition flex items-center gap-2">
-                            <i class="fas fa-file-word"></i> Unduh DOC
-                        </button>
-                        <button onclick="exportPDF()" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl shadow font-semibold transition flex items-center gap-2">
-                            <i class="fas fa-file-pdf"></i> Unduh PDF
-                        </button>
+                    <h2 class="text-2xl font-bold"><i class="fas fa-file-export text-green-600 mr-2"></i> 13. Lampiran & Ekspor Laporan</h2>
+                </div>
+
+                <!-- Control Panel -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Data Management (JSON) -->
+                    <div class="bg-white/50 p-6 rounded-2xl border border-white shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="fas fa-database text-blue-500"></i> Manajemen Data Isian (Auto-Save Aktif)</h3>
+                        <p class="text-sm text-slate-600 mb-4">Simpan data sementara Anda sebagai file JSON untuk dilanjutkan di perangkat lain, atau pulihkan data dari file sebelumnya.</p>
+                        
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="exportDataJSON()" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg shadow transition-all text-sm font-medium flex items-center gap-2">
+                                <i class="fas fa-download"></i> Backup Data (JSON)
+                            </button>
+                            <label for="import-json" class="px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg shadow transition-all text-sm font-medium flex items-center gap-2 cursor-pointer mb-0">
+                                <i class="fas fa-upload"></i> Restore Data (JSON)
+                            </label>
+                            <input type="file" id="import-json" accept=".json" class="hidden" onchange="importDataJSON(event)">
+                            
+                            <button onclick="resetData()" class="px-4 py-2 bg-slate-300 hover:bg-red-500 hover:text-white text-slate-700 rounded-lg shadow transition-all text-sm font-medium flex items-center gap-2 ml-auto">
+                                <i class="fas fa-trash-can"></i> Kosongkan Form
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Export Report -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-100 p-6 rounded-2xl border border-green-200/50 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="fas fa-print text-green-600"></i> Cetak Laporan Formal</h3>
+                        <p class="text-sm text-slate-600 mb-4">Hasilkan laporan akhir pengawasan sekolah dalam format dokumen siap cetak berdasarkan input dari seluruh tab.</p>
+                        
+                        <div class="flex flex-wrap gap-3 mt-auto">
+                            <button onclick="exportWord()" class="px-6 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl shadow font-bold transition flex items-center gap-2">
+                                <i class="fas fa-file-word text-lg"></i> Unduh DOC (Word)
+                            </button>
+                            <button onclick="exportPDF()" class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl shadow font-bold transition flex items-center gap-2">
+                                <i class="fas fa-file-pdf text-lg"></i> Unduh PDF
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="flex-1 overflow-y-auto bg-slate-200 p-8 rounded-xl shadow-inner relative" id="preview-area">
-                    <!-- Layout Dokumen Cetak (Hidden in UI normally, visible here as preview) -->
-                    <div id="print-container" class="mx-auto shadow-2xl bg-white" style="width: 210mm; min-height: 297mm; box-sizing: border-box;">
-                        
-                        <!-- HALAMAN 1: SAMPUL -->
-                        <div style="text-align: center; margin-bottom: 80px;">
-                            <h4 style="margin:0; font-size: 14pt;">LAPORAN KEPENGAWASAN SEKOLAH</h4>
-                            <h4 style="margin:0; font-size: 14pt;">TAHUN PELAJARAN <span class="doc-periode uppercase">...</span></h4>
-                            <br><br><br><br><br><br>
-                            <h1 style="font-size: 20pt; font-weight: bold; margin-bottom: 20px;">DOKUMEN PENGAWASAN MUTU PENDIDIKAN</h1>
-                            <br><br><br><br><br><br>
-                            <div style="width: 70%; margin: 0 auto; border: 2px solid black; padding: 20px; text-align: left; font-size: 12pt;">
-                                <p style="font-weight: bold; margin-bottom: 10px; text-align:center;">Disusun oleh:</p>
-                                <table style="width: 100%; border: none;">
-                                    <tr><td style="width: 40%; padding-bottom: 8px;">Nama Pengawas</td><td>: <span class="doc-nama font-bold">...</span></td></tr>
-                                    <tr><td style="padding-bottom: 8px;">NIP</td><td>: <span class="doc-nip">...</span></td></tr>
-                                    <tr><td style="padding-bottom: 8px;">Jabatan</td><td>: <span class="doc-jabatan">...</span></td></tr>
-                                    <tr><td style="padding-bottom: 8px;">Pangkat/Golongan</td><td>: <span class="doc-pangkat">...</span></td></tr>
-                                    <tr><td style="padding-bottom: 8px;">Wilayah Binaan</td><td>: <span class="doc-wilayah">...</span></td></tr>
-                                </table>
+                <div class="flex-1 overflow-hidden relative">
+                    <!-- Layout Dokumen Cetak (Hidden in UI normally, we keep it off-screen) -->
+                    <div style="display: none;">
+                        <div id="print-container" class="mx-auto bg-white" style="width: 210mm; min-height: 297mm; box-sizing: border-box;">
+                            
+                            <!-- HALAMAN 1: SAMPUL -->
+                            <div style="text-align: center; margin-bottom: 80px;">
+                                <h4 style="margin:0; font-size: 14pt;">LAPORAN KEPENGAWASAN SEKOLAH</h4>
+                                <h4 style="margin:0; font-size: 14pt;">TAHUN PELAJARAN <span class="doc-periode uppercase">...</span></h4>
+                                <br><br><br><br><br><br>
+                                <h1 style="font-size: 20pt; font-weight: bold; margin-bottom: 20px;">DOKUMEN PENGAWASAN MUTU PENDIDIKAN</h1>
+                                <br><br><br><br><br><br>
+                                <div style="width: 70%; margin: 0 auto; border: 2px solid black; padding: 20px; text-align: left; font-size: 12pt;">
+                                    <p style="font-weight: bold; margin-bottom: 10px; text-align:center;">Disusun oleh:</p>
+                                    <table style="width: 100%; border: none;">
+                                        <tr><td style="width: 40%; padding-bottom: 8px;">Nama Pengawas</td><td>: <span class="doc-nama font-bold">...</span></td></tr>
+                                        <tr><td style="padding-bottom: 8px;">NIP</td><td>: <span class="doc-nip">...</span></td></tr>
+                                        <tr><td style="padding-bottom: 8px;">Jabatan</td><td>: <span class="doc-jabatan">...</span></td></tr>
+                                        <tr><td style="padding-bottom: 8px;">Pangkat/Golongan</td><td>: <span class="doc-pangkat">...</span></td></tr>
+                                        <tr><td style="padding-bottom: 8px;">Wilayah Binaan</td><td>: <span class="doc-wilayah">...</span></td></tr>
+                                    </table>
+                                </div>
+                                <br><br><br><br><br><br>
+                                <h3 style="margin:0; font-size: 14pt; font-weight: bold;" class="doc-instansi uppercase">...</h3>
+                                <h4 style="margin:0; font-size: 12pt;">TAHUN 2026</h4>
                             </div>
-                            <br><br><br><br><br><br>
-                            <h3 style="margin:0; font-size: 14pt; font-weight: bold;" class="doc-instansi uppercase">...</h3>
-                            <h4 style="margin:0; font-size: 12pt;">TAHUN 2026</h4>
+
+                            <!-- HALAMAN 2: PENGESAHAN -->
+                            <div class="html2pdf__page-break"></div>
+                            <h3 style="text-align: center; font-weight: bold; font-size: 14pt; margin: 40px 0;">LEMBAR PENGESAHAN</h3>
+                            <p style="text-align: justify; text-indent: 1cm; font-size:12pt; margin-bottom: 60px;">
+                                Laporan Kepengawasan Sekolah periode <span class="doc-periode font-bold">...</span> ini disusun sebagai dokumentasi pelaksanaan tugas, hasil pengawasan mutu pendidikan, analisis, serta rekomendasi tindak lanjut pada <span class="doc-jumlah">...</span> sekolah binaan tingkat <span class="doc-jenjang">...</span>.
+                            </p>
+                            
+                            <table style="width:100%; text-align: center; border:none; font-size: 12pt;">
+                                <tr>
+                                    <td style="width:50%">Mengetahui/Mengesahkan,<br><span class="doc-atasanjabatan">...</span></td>
+                                    <td style="width:50%">Disusun oleh,<br>Pengawas Sekolah</td>
+                                </tr>
+                                <tr><td colspan="2"><br><br><br><br><br></td></tr>
+                                <tr>
+                                    <td><strong class="doc-atasannama underline">...</strong><br>NIP. <span class="doc-atasannip">...</span></td>
+                                    <td><strong class="doc-nama underline">...</strong><br>NIP. <span class="doc-nip">...</span></td>
+                                </tr>
+                            </table>
+
+                            <!-- HALAMAN KESIMPULAN (Ringkasan) -->
+                            <div class="html2pdf__page-break"></div>
+                            <h3 style="font-size: 12pt; font-weight: bold; text-align:center; margin-bottom:20px;">BAB I. PENDAHULUAN</h3>
+                            <p style="font-weight: bold;">A. Latar Belakang</p>
+                            <div class="doc-latarbelakang" style="text-align: justify; margin-bottom: 20px;">...</div>
+                            
+                            <h3 style="font-size: 12pt; font-weight: bold; text-align:center; margin:30px 0 20px;">BAB PENUTUP</h3>
+                            <p style="font-weight: bold;">A. Kesimpulan Akhir</p>
+                            <div class="doc-kesimpulan" style="text-align: justify; margin-bottom: 20px;">...</div>
+                            <p style="font-weight: bold;">B. Rekomendasi</p>
+                            <div class="doc-rekomendasi" style="text-align: justify; margin-bottom: 20px;">...</div>
+
                         </div>
-
-                        <!-- HALAMAN 2: PENGESAHAN -->
-                        <div class="html2pdf__page-break"></div>
-                        <h3 style="text-align: center; font-weight: bold; font-size: 14pt; margin: 40px 0;">LEMBAR PENGESAHAN</h3>
-                        <p style="text-align: justify; text-indent: 1cm; font-size:12pt; margin-bottom: 60px;">
-                            Laporan Kepengawasan Sekolah periode <span class="doc-periode font-bold">...</span> ini disusun sebagai dokumentasi pelaksanaan tugas, hasil pengawasan mutu pendidikan, analisis, serta rekomendasi tindak lanjut pada <span class="doc-jumlah">...</span> sekolah binaan tingkat <span class="doc-jenjang">...</span>.
-                        </p>
-                        
-                        <table style="width:100%; text-align: center; border:none; font-size: 12pt;">
-                            <tr>
-                                <td style="width:50%">Mengetahui/Mengesahkan,<br><span class="doc-atasanjabatan">...</span></td>
-                                <td style="width:50%">Disusun oleh,<br>Pengawas Sekolah</td>
-                            </tr>
-                            <tr><td colspan="2"><br><br><br><br><br></td></tr>
-                            <tr>
-                                <td><strong class="doc-atasannama underline">...</strong><br>NIP. <span class="doc-atasannip">...</span></td>
-                                <td><strong class="doc-nama underline">...</strong><br>NIP. <span class="doc-nip">...</span></td>
-                            </tr>
-                        </table>
-
-                        <!-- HALAMAN 3: PENDAHULUAN & KESIMPULAN (Ringkasan) -->
-                        <div class="html2pdf__page-break"></div>
-                        <h3 style="font-size: 12pt; font-weight: bold; text-align:center; margin-bottom:20px;">BAB I. PENDAHULUAN</h3>
-                        <p style="font-weight: bold;">A. Latar Belakang</p>
-                        <div class="doc-latarbelakang" style="text-align: justify; margin-bottom: 20px;">...</div>
-                        
-                        <h3 style="font-size: 12pt; font-weight: bold; text-align:center; margin:30px 0 20px;">BAB VI. KESIMPULAN & REKOMENDASI</h3>
-                        <p style="font-weight: bold;">A. Kesimpulan Akhir</p>
-                        <div class="doc-kesimpulan" style="text-align: justify; margin-bottom: 20px;">...</div>
-                        <p style="font-weight: bold;">B. Rekomendasi</p>
-                        <div class="doc-rekomendasi" style="text-align: justify; margin-bottom: 20px;">...</div>
-                        <p style="font-weight: bold;">C. Tindak Lanjut</p>
-                        <div class="doc-tindaklanjut" style="text-align: justify; margin-bottom: 20px;">...</div>
-
                     </div>
                 </div>
             </section>
 
         </div>
-
-        <!-- FOOTER -->
-        <footer class="text-center text-xs text-slate-500 font-medium shrink-0 pt-2">
-            &copy; 2026 Ahmad Husairi - Pengawas SMK | Sistem Laporan Kepengawasan v2.0
-        </footer>
     </main>
 
     <!-- KODE JAVASCRIPT -->
     <script>
-        const STORAGE_KEY = 'SIPENGAWAS_2026_DATA';
+        const STORAGE_KEY = 'ELAPOR_PENGAWAS_2026_DATA';
 
         // 1. Tab Navigation
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.tab-btn').forEach(el => {
-                el.classList.remove('active', 'border-right', 'font-semibold', 'text-be185d');
-                el.classList.add('text-slate-700');
+                el.classList.remove('active', 'border-right', 'font-semibold', 'text-be185d', 'bg-white/30', 'text-slate-800');
+                if(!el.classList.contains('bg-green-50/50')) el.classList.add('text-slate-700');
             });
             
             document.getElementById(tabId).classList.remove('hidden');
@@ -394,15 +502,38 @@
             syncPrintData(); // Sinkronisasi data cetak setiap ganti tab
         }
 
-        // 2. Dynamic Table Logic
-        function tambahBaris(data = { prog: '', sas: '', cap: '', ken: '' }) {
+        // 2. Dynamic Tables Logic
+        // Table Sekolah Binaan
+        function tambahSekolah(data = { nama: '', npsn: '', akre: '', stat: 'Negeri', alam: '', keps: '' }) {
+            const tbody = document.getElementById('tbody-sekolah');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-nama auto-save-tbl" value="${data.nama}" placeholder="Nama Sekolah"></td>
+                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-npsn auto-save-tbl" value="${data.npsn}" placeholder="NPSN"></td>
+                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-akre auto-save-tbl" value="${data.akre}" placeholder="A/B/C"></td>
+                <td class="p-2 border-b border-teal-200/50">
+                    <select class="glass-input w-full p-2 text-sm tb-stat auto-save-tbl">
+                        <option value="Negeri" ${data.stat === 'Negeri' ? 'selected' : ''}>Negeri</option>
+                        <option value="Swasta" ${data.stat === 'Swasta' ? 'selected' : ''}>Swasta</option>
+                    </select>
+                </td>
+                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-alam auto-save-tbl" value="${data.alam}" placeholder="Alamat"></td>
+                <td class="p-2 border-b border-teal-200/50"><input type="text" class="glass-input w-full p-2 text-sm tb-keps auto-save-tbl" value="${data.keps}" placeholder="Nama Kepsek"></td>
+                <td class="p-2 border-b border-teal-200/50 text-center"><button onclick="hapusBaris(this)" class="text-red-500 hover:text-red-700 bg-red-50 p-2 rounded-lg"><i class="fas fa-trash"></i></button></td>
+            `;
+            tbody.appendChild(tr);
+            attachTableListeners(tr);
+            saveToLocalStorage();
+        }
+
+        // Table Program
+        function tambahProgram(data = { prog: '', sas: '', ind: '' }) {
             const tbody = document.getElementById('tbody-program');
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-prog auto-save-tbl" value="${data.prog}" placeholder="Program"></td>
-                <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-sas auto-save-tbl" value="${data.sas}" placeholder="Sekolah"></td>
-                <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-cap auto-save-tbl" value="${data.cap}" placeholder="Capaian"></td>
-                <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-ken auto-save-tbl" value="${data.ken}" placeholder="Kendala"></td>
+                <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-prog auto-save-tbl" value="${data.prog}" placeholder="Program Kegiatan"></td>
+                <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-sas auto-save-tbl" value="${data.sas}" placeholder="Sekolah Sasaran"></td>
+                <td class="p-2 border-b border-white/50"><input type="text" class="glass-input w-full p-2 text-sm tb-ind auto-save-tbl" value="${data.ind}" placeholder="Indikator Keberhasilan"></td>
                 <td class="p-2 border-b border-white/50 text-center"><button onclick="hapusBaris(this)" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button></td>
             `;
             tbody.appendChild(tr);
@@ -417,20 +548,31 @@
 
         // 3. LocalStorage / Auto-Save Logic
         function saveToLocalStorage() {
-            const data = { inputs: {}, tabel: [] };
+            const data = { inputs: {}, tabelProgram: [], tabelSekolah: [] };
             
-            // Simpan Inputs & Textareas
+            // Simpan Inputs, Textareas, Selects
             document.querySelectorAll('.auto-save').forEach(el => {
-                if (el.id) data.inputs[el.id] = el.value;
+                if (el.id) data.inputs[el.id] = el.type === 'checkbox' ? el.checked : el.value;
             });
 
-            // Simpan Tabel
+            // Simpan Tabel Sekolah
+            document.querySelectorAll('#tbody-sekolah tr').forEach(tr => {
+                data.tabelSekolah.push({
+                    nama: tr.querySelector('.tb-nama')?.value || '',
+                    npsn: tr.querySelector('.tb-npsn')?.value || '',
+                    akre: tr.querySelector('.tb-akre')?.value || '',
+                    stat: tr.querySelector('.tb-stat')?.value || 'Negeri',
+                    alam: tr.querySelector('.tb-alam')?.value || '',
+                    keps: tr.querySelector('.tb-keps')?.value || ''
+                });
+            });
+
+            // Simpan Tabel Program
             document.querySelectorAll('#tbody-program tr').forEach(tr => {
-                data.tabel.push({
-                    prog: tr.querySelector('.tb-prog').value,
-                    sas: tr.querySelector('.tb-sas').value,
-                    cap: tr.querySelector('.tb-cap').value,
-                    ken: tr.querySelector('.tb-ken').value
+                data.tabelProgram.push({
+                    prog: tr.querySelector('.tb-prog')?.value || '',
+                    sas: tr.querySelector('.tb-sas')?.value || '',
+                    ind: tr.querySelector('.tb-ind')?.value || ''
                 });
             });
 
@@ -446,26 +588,37 @@
                 if (data.inputs) {
                     Object.keys(data.inputs).forEach(id => {
                         const el = document.getElementById(id);
-                        if (el) el.value = data.inputs[id];
+                        if (el) {
+                            if (el.type === 'checkbox') el.checked = data.inputs[id];
+                            else el.value = data.inputs[id];
+                        }
                     });
                 }
 
-                // Load Tabel
-                if (data.tabel && data.tabel.length > 0) {
-                    document.getElementById('tbody-program').innerHTML = '';
-                    data.tabel.forEach(row => tambahBaris(row));
+                // Load Tabel Sekolah
+                document.getElementById('tbody-sekolah').innerHTML = '';
+                if (data.tabelSekolah && data.tabelSekolah.length > 0) {
+                    data.tabelSekolah.forEach(row => tambahSekolah(row));
+                } else {
+                    tambahSekolah(); // Baris default
                 }
-            }
-            
-            // Berikan 1 baris kosong jika tabel kosong
-            if (document.getElementById('tbody-program').children.length === 0) {
-                tambahBaris();
-            }
 
+                // Load Tabel Program
+                document.getElementById('tbody-program').innerHTML = '';
+                if (data.tabelProgram && data.tabelProgram.length > 0) {
+                    data.tabelProgram.forEach(row => tambahProgram(row));
+                } else {
+                    tambahProgram(); // Baris default
+                }
+            } else {
+                // Initialize default rows if no save data exists
+                tambahSekolah();
+                tambahProgram();
+            }
             syncUI();
         }
 
-        // 4. Sinkronisasi Data UI Real-time
+        // 4. Sinkronisasi Data UI Real-time (Tab 2)
         function syncUI() {
             const getVal = (id, def) => document.getElementById(id).value || def;
             
@@ -479,7 +632,7 @@
         // Ke Dokumen Print
         function syncPrintData() {
             const setDocs = (cls, val) => document.querySelectorAll(cls).forEach(el => el.textContent = val || '...');
-            const getVal = (id) => document.getElementById(id).value;
+            const getVal = (id) => document.getElementById(id)?.value || '';
             
             setDocs('.doc-nama', getVal('id_nama'));
             setDocs('.doc-nip', getVal('id_nip'));
@@ -496,10 +649,10 @@
             setDocs('.doc-atasanjabatan', getVal('atasan_jabatan'));
 
             // Textareas (preserve line breaks in print)
-            document.querySelector('.doc-latarbelakang').innerHTML = getVal('latar_belakang').replace(/\n/g, '<br>') || '...';
-            document.querySelector('.doc-kesimpulan').innerHTML = getVal('kesimpulan').replace(/\n/g, '<br>') || '...';
-            document.querySelector('.doc-rekomendasi').innerHTML = getVal('rekomendasi').replace(/\n/g, '<br>') || '...';
-            document.querySelector('.doc-tindaklanjut').innerHTML = getVal('tindak_lanjut').replace(/\n/g, '<br>') || '...';
+            const safeHtml = (id) => getVal(id).replace(/\n/g, '<br>') || '...';
+            document.querySelector('.doc-latarbelakang').innerHTML = safeHtml('latar_belakang');
+            document.querySelector('.doc-kesimpulan').innerHTML = safeHtml('kesimpulan');
+            document.querySelector('.doc-rekomendasi').innerHTML = safeHtml('rekomendasi');
         }
 
         // Setup Event Listeners Initialization
@@ -512,12 +665,14 @@
                     saveToLocalStorage();
                     if(el.classList.contains('sync-trigger')) syncUI();
                 });
+                el.addEventListener('change', saveToLocalStorage);
             });
         });
 
         function attachTableListeners(tr) {
             tr.querySelectorAll('.auto-save-tbl').forEach(el => {
                 el.addEventListener('input', saveToLocalStorage);
+                el.addEventListener('change', saveToLocalStorage);
             });
         }
 
@@ -528,7 +683,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Backup_SIPENGAWAS_${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `Backup_ELAPOR_${new Date().toISOString().split('T')[0]}.json`;
             a.click();
         }
 
@@ -543,7 +698,7 @@
                     loadFromLocalStorage();
                     alert('Data laporan berhasil dipulihkan!');
                 } catch (err) {
-                    alert('Gagal! File JSON tidak valid.');
+                    alert('Gagal! File JSON tidak valid atau rusak.');
                 }
                 event.target.value = '';
             };
@@ -551,7 +706,7 @@
         }
 
         function resetData() {
-            if (confirm('Kosongkan semua form? Pastikan sudah Backup JSON!')) {
+            if (confirm('Yakin mengosongkan SEMUA form? Pastikan sudah melakukan Backup JSON sebelumnya!')) {
                 localStorage.removeItem(STORAGE_KEY);
                 window.location.reload();
             }
@@ -561,6 +716,8 @@
         function exportPDF() {
             syncPrintData();
             const element = document.getElementById('print-container');
+            element.parentElement.style.display = 'block'; // Ensure it's rendered for html2pdf
+            
             const opt = {
                 margin:       0,
                 filename:     `Laporan_Pengawas_${document.getElementById('id_nama').value.replace(/\s+/g,'_')}.pdf`,
@@ -568,12 +725,16 @@
                 html2canvas:  { scale: 2 },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
-            html2pdf().set(opt).from(element).save();
+            
+            html2pdf().set(opt).from(element).save().then(() => {
+                 element.parentElement.style.display = 'none'; // hide it back
+            });
         }
 
         function exportWord() {
             syncPrintData();
-            const printContent = document.getElementById('print-container').innerHTML;
+            const element = document.getElementById('print-container');
+            const printContent = element.innerHTML;
             const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Laporan Kepengawasan</title><style>body { font-family: 'Times New Roman'; font-size: 12pt; }</style></head><body>`;
             const footer = "</body></html>";
             const sourceHTML = header + printContent + footer;
